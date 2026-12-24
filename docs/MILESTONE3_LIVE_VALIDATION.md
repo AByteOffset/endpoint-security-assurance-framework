@@ -1,4 +1,4 @@
-# Milestone 3: DESKTOP-GFRP15O live validation and Intune recertification
+# Milestone 3: LAB-WIN11 (anonymized) live validation and Intune recertification
 
 Status: completed successfully on 2026-09-08 using real endpoint state. “Successfully” means the deployment, certification, evidence, and Intune reporting chain behaved correctly. The endpoint certification result was `FAIL` because two required high-severity protections did not meet Corporate-W11 1.1.0.
 
@@ -31,7 +31,7 @@ History preservation was confirmed for:
 
 ## Intune and Company Portal result
 
-Custom Compliance discovery was updated to require engine 0.2.0 / baseline 1.1.0. The rule remained `ESAFStatus = PASS`. Company Portal displayed `Can't access company resources` and `Endpoint assurance requires attention`. Intune ultimately reported Compliant 0, Noncompliant 1, and `DESKTOP-GFRP15O = Not compliant`; the latest observed compliance contact was approximately `09/08/2026 5:50 PM`.
+Custom Compliance discovery was updated to require engine 0.2.0 / baseline 1.1.0. The rule remained `ESAFStatus = PASS`. Company Portal displayed `Can't access company resources` and `Endpoint assurance requires attention`. Intune ultimately reported Compliant 0, Noncompliant 1, and `LAB-WIN11 (anonymized) = Not compliant`; the latest observed compliance contact was approximately `09/08/2026 5:50 PM`.
 
 The complete chain is therefore validated:
 

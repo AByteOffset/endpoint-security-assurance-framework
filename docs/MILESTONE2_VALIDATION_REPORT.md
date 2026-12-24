@@ -14,7 +14,7 @@ Source: final live validation evidence supplied by the project owner from the Wi
 
 | Evidence | Live result |
 | --- | --- |
-| Device | DESKTOP-GFRP15O |
+| Device | LAB-WIN11 (anonymized) |
 | Win32 app | ESAF - Endpoint Security Assurance Framework 0.1.1 - Pilot |
 | Intune app state | Installed |
 | Installation directory | C:\Program Files\ESAF exists |

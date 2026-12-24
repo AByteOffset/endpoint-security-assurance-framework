@@ -1,4 +1,10 @@
-# ESAF - Endpoint Security Assurance Framework
+# ESAF — Endpoint Security Assurance Framework
+
+[![ESAF tests](https://github.com/AByteOffset/endpoint-security-assurance-framework/actions/workflows/test.yml/badge.svg)](https://github.com/AByteOffset/endpoint-security-assurance-framework/actions/workflows/test.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+**Community preview · v0.3.0 · Windows PowerShell 5.1**
+
+Independent, evidence-based assurance of selected effective Windows endpoint security controls — designed to complement Microsoft Defender for Endpoint, Microsoft Intune and Microsoft Entra. [View deployment guidance](docs/INTUNE_DEPLOYMENT.md) · [Testing and scope](docs/TESTING.md)
 
 ESAF is an Endpoint Security Policy Assurance Framework around native Microsoft security controls. Microsoft Defender and Microsoft Intune remain the native Microsoft management, configuration and reporting planes for applicable endpoint security controls. Microsoft Entra remains the identity and access control plane. ESAF independently observes selected effective Windows and platform state.
 
@@ -18,15 +24,25 @@ Corporate-W11 1.1.0 remains the schema 1.0 `baseline` runtime concept for compat
 
 The existing schema 1.0 term “certification” means a completed ESAF assessment that records the device, baseline, engine, time, Run ID and evidence. ESAF is a privileged local assessor; it does not provide independent cryptographic certification or attestation. Existing fleet assessment and new-device verification use the same runner. Reassessment follows baseline/engine version changes or an explicit validation request; age alone never fails Win32 detection.
 
-```text
-Approved organizational security policy
-  -> Microsoft Defender / Intune configuration and deployment
-  -> effective Windows endpoint state
-  -> independent ESAF local verification probes
-  -> comparison with reviewed ESAF schema 1.0 criteria
-  -> protected evidence / assessment history
-  -> optional downstream integrations
+```mermaid
+flowchart TD
+    A[Approved organizational security policy] --> B[Microsoft Defender and Intune configuration and deployment]
+    B --> C[Effective Windows endpoint state]
+    C --> D[14 read-only ESAF verification probes]
+    D --> E[Reviewed ESAF verification criteria]
+    E --> F[Protected evidence and assessment history]
+    F -.-> G[Optional Intune Custom Compliance and support integrations]
 ```
+
+## What ESAF provides
+
+- Fourteen read-only verification probes for Defender, network protection, encryption and hardware trust state.
+- Version-aware assessments, explainable verdicts and protected local evidence history.
+- Optional Intune Win32 deployment and Custom Compliance integration, with a previously validated one-device pilot on engine 0.2.0.
+- Read-only, narrowly scoped Microsoft Graph policy reconciliation proof of concept.
+- Sanitized support-evidence export with optional on-demand Intune diagnostics retrieval.
+
+This is an independent project, not a Microsoft product or endorsement. A successful local assessment is not native compliance or cryptographic attestation.
 
 | Control | Expected state | Severity |
 | --- | --- | --- |
@@ -77,10 +93,18 @@ Intune Win32 deployment is one delivery option for running ESAF in SYSTEM contex
 
 ESAF does not send a direct trust signal to Entra and is not a Conditional Access replacement or policy-decision engine. Entra Conditional Access may consume the resulting Intune compliance state for access decisions when an organization explicitly configures that relationship.
 
-The owner has now validated engine 0.2.0 / Corporate-W11 1.1.0 through the complete one-device chain on `DESKTOP-GFRP15O`. Version-aware detection rejected the old 0.1.1 / 1.0.0 certification, Intune installed the update, ESAF accurately returned FAIL for BitLocker off and Secure Boot disabled, and the unchanged Custom Compliance rule reported the device Not compliant in Intune and Company Portal. See the [validation report](docs/VALIDATION_REPORT.md) for the separation between automated, endpoint, and portal evidence. This validates the Milestone 3 one-device scope only; broader rollout is not approved. No automatic retry service is installed.
+The owner has now validated engine 0.2.0 / Corporate-W11 1.1.0 through the complete one-device chain on `LAB-WIN11 (anonymized)`. Version-aware detection rejected the old 0.1.1 / 1.0.0 certification, Intune installed the update, ESAF accurately returned FAIL for BitLocker off and Secure Boot disabled, and the unchanged Custom Compliance rule reported the device Not compliant in Intune and Company Portal. See the [validation report](docs/VALIDATION_REPORT.md) for the separation between automated, endpoint, and portal evidence. This validates the Milestone 3 one-device scope only; broader rollout is not approved. No automatic retry service is installed.
 
 ASR PASS means the local inventory was successfully assessed, not that a universal ASR protection baseline was met. Visible exclusions remain individual REVIEW; unknown/error/pending assessment findings remain visible. Optional findings and their summary counts do not downgrade overall certification when required controls are satisfied. Overall Custom Compliance still enforces only ESAFStatus=PASS. Details and source references are in [the expanded control model](docs/CONTROL_MODEL.md).
 
 Milestone 4 adds a central, read-only [Microsoft policy intent reconciliation POC](docs/MILESTONE4_POLICY_INTENT_POC.md). It uses delegated Microsoft Graph read scopes to resolve one explicit Defender Antivirus policy, supported group assignment and AllowRealtimeMonitoring choice, then compares normalized intent with `ESAF-AV-002` from a supplied schema 1.0 `evidence.json`. Its MATCH/MISMATCH/UNKNOWN/ERROR output is a separate reconciliation contract and does not change the endpoint result schema, verdict, package or Intune compliance behavior.
 
 Milestone 5 and engine 0.3.0 add a [sanitized support-evidence export](docs/MILESTONE5_SUPPORT_EVIDENCE.md) after successful canonical publication. Transport contract 0.1 retains only device/run linkage and normalized control fields, links to the exact canonical source bytes with SHA-256, and writes a protected ESAF copy. `latest-assurance.json` means the last successfully exported support artifact; a later completed assessment whose export fails does not delete or replace it. When the existing Intune Management Extension Logs directory is present, ESAF places the same bytes there for optional on-demand Collect Diagnostics retrieval. The hash supports linkage and copy comparison, not authenticity or attestation. ESAF creates no Microsoft infrastructure, endpoint cloud identity, backend or continuous telemetry channel.
+
+## Community and license
+
+- [Contributing](CONTRIBUTING.md)
+- [Security and responsible reporting](SECURITY.md)
+- [Changelog](CHANGELOG.md)
+- [Third-party notices](third-party-notices/README.md)
+- [MIT License](LICENSE)

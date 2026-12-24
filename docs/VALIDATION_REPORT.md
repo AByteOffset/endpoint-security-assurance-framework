@@ -8,7 +8,7 @@ Coverage includes all fourteen controls, provider positive/negative/unavailable/
 
 ## Owner-confirmed live endpoint validation — 2026-09-08
 
-The project owner completed Milestone 3 validation on `DESKTOP-GFRP15O`. This evidence was supplied by the owner; the development agent did not independently operate or inspect the VM or tenant.
+The project owner completed Milestone 3 validation on `LAB-WIN11 (anonymized)`. This evidence was supplied by the owner; the development agent did not independently operate or inspect the VM or tenant.
 
 The installed engine upgraded from 0.1.1 to 0.2.0, and Corporate-W11 upgraded from baseline 1.0.0 to 1.1.0. Before upgrade, the Milestone 3 detection script returned exit code 1 against the old installation, proving that 0.1.1 / 1.0.0 was no longer current and recertification was required.
 
@@ -51,7 +51,7 @@ Historical Milestone 2 evidence remains in [MILESTONE2_VALIDATION_REPORT.md](MIL
 
 The existing Win32 app was updated in place to `ESAF - Endpoint Security Assurance Framework 0.2.0 - Pilot`. Intune reported Device install status `Installed`; the assignment remained limited to `MDE-LAB-DEVICES`. Custom Compliance discovery required engine 0.2.0 and baseline 1.1.0, while the rule remained `ESAFStatus = PASS`.
 
-Company Portal displayed `Can't access company resources` and `Endpoint assurance requires attention`. The Intune compliance policy ultimately showed Compliant 0, Noncompliant 1, and `DESKTOP-GFRP15O = Not compliant`. The latest observed Intune compliance contact was approximately `09/08/2026 5:50 PM`.
+Company Portal displayed `Can't access company resources` and `Endpoint assurance requires attention`. The Intune compliance policy ultimately showed Compliant 0, Noncompliant 1, and `LAB-WIN11 (anonymized) = Not compliant`. The latest observed Intune compliance contact was approximately `09/08/2026 5:50 PM`.
 
 This validates the full Milestone 3 chain:
 
